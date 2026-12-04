@@ -114,6 +114,14 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .tl .d{font-family:"Fira Code",monospace;color:var(--accent);font-size:12.5px}
 .tl .pl{color:var(--muted);font-style:italic;font-size:13px;margin-bottom:4px}
 .mono{font-family:"Fira Code",monospace}
+.e4wrap{overflow-x:auto;margin-bottom:6px}
+table.e4{min-width:720px}
+table.e4 th.e4c,table.e4 td.e4c{text-align:center;width:44px;padding:8px 4px}
+table.e4 th.e4c{cursor:help;color:var(--accent)}
+table.e4 td.e4p{white-space:nowrap;font-size:11.5px;color:var(--muted)}
+table.e4 tr.e4sec td{background:rgba(0,180,216,.08);color:#b9ecf7;font-weight:600;font-size:12.5px}
+table.e4 tr:not(.e4sec):hover td{background:rgba(255,255,255,.03)}
+.e4leg{font-size:11.5px;color:var(--muted);line-height:1.6}
 
 /* Explorateur */
 .explorer{display:flex;height:calc(100% + 44px);margin:-22px -26px}
@@ -363,6 +371,11 @@ function NET_SVG(){return `<svg class="net-svg" viewBox="0 0 640 260" font-famil
 /* ===================== DOSSIERS (Projets / Documentation) ===================== */
 const FOLDERS = {
   projets:{nom:"Projets", items:[
+    {id:"ia", nom:"Serveur_IA_Local", ico:"ai", type:"Projet terminé", tags:["Docker","Ollama","Open WebUI","n8n","Tailscale"], pdf:"Serveur_IA_Local_Hoffmann.pdf", btn:"Lire la documentation",
+     html:`<h1>🤖 Serveur IA local & automatisation</h1><p class="muted">Projet personnel terminé · du 20/11/2026 au 04/12/2026</p>
+     <h2>🎯 Objectif</h2><p>Déployer un serveur d'IA auto-hébergé, sans dépendre du cloud, pour automatiser mes tâches. Première brique mise en place : une veille technologique résumée chaque jour par l'IA.</p>
+     <h2>⚙️ Architecture</h2><ul><li><b>Ollama</b>, <b>Open WebUI</b> et <b>n8n</b> conteneurisés sous <b>Docker</b></li><li>Modèle <b>qwen3:14b</b> accéléré par GPU</li><li>Accès distant sécurisé par <b>Tailscale</b></li><li>Workflow n8n : flux RSS → résumé par l'IA → notification Telegram chaque matin</li><li>Redémarrage automatique de tous les services après coupure</li></ul>
+     <h2>🏁 Bilan</h2><p>Projet arrêté le 04/12/2026 : la machine qui hébergeait le serveur a été revendue. Il m'a permis de pratiquer la conteneurisation, l'automatisation et l'accès distant sécurisé.</p>`},
     {id:"lab", nom:"Lab_Infra_BTS", ico:"server", type:"Épreuve BTS", tags:["pfSense","Windows Server","AD DS","Linux","VMware"],
      html:`<h1>🏗️ Lab d'infrastructure (préparation épreuve)</h1><p class="muted">Machines virtuelles : pfSense, Linux, Windows Server, clients Windows</p>
      ${NET_SVG()}
@@ -426,7 +439,7 @@ const APPS = {
   projets:{t:"Explorateur — Projets", lbl:"Projets", ico:"folder", w:860, h:580, html:()=>explorerHTML("projets"), onOpen:w=>wireExplorer(w,"projets")},
   docs:{t:"Explorateur — Documentation", lbl:"Documentation", ico:"docs", w:860, h:580, html:()=>explorerHTML("docs"), onOpen:w=>wireExplorer(w,"docs")},
 
-  competences:{t:"Compétences.xlsx", lbl:"Compétences.xlsx", ico:"skills", w:780, h:580, html:()=>`
+  competences:{t:"Compétences.xlsx", lbl:"Compétences.xlsx", ico:"skills", w:1000, h:640, html:()=>`
     <h1>✅ Compétences</h1><p class="muted">Compétences techniques + correspondance avec le référentiel BTS SIO</p>
     <div class="skills-list">
       <div class="card">🪟 Windows OS</div>
@@ -435,19 +448,14 @@ const APPS = {
       <div class="card">🌐 Cisco Packet Tracer</div>
       <div class="card">🎧 Helpdesk</div>
     </div>
-    <h2>📋 Bloc 1 — Support et mise à disposition de services informatiques</h2>
-    <table><tr><th>Compétence</th><th>Réalisations</th></tr>
-      <tr><td>Gérer le patrimoine informatique</td><td><span class="tick">✔</span>GLPI · Gestion de parc Viessmann</td></tr>
-      <tr><td>Répondre aux incidents et aux demandes d'assistance</td><td><span class="tick">✔</span>Helpdesk GLPI (Viessmann)</td></tr>
-      <tr><td>Développer la présence en ligne de l'organisation</td><td><span class="tick">✔</span>Portfolio web (GitHub Pages)</td></tr>
-      <tr><td>Travailler en mode projet</td><td><span class="tick">✔</span>Lab BTS · Supervision Zabbix</td></tr>
-      <tr><td>Mettre à disposition des utilisateurs un service informatique</td><td><span class="tick">✔</span>Nginx & Samba · AD/DNS/DHCP (lab)</td></tr>
-      <tr><td>Organiser son développement professionnel</td><td><span class="tick">✔</span>Veille techno (YouTube / TikTok) · Portfolio</td></tr>
-    </table>
+    <h2>📋 Tableau de synthèse E4 — Bloc 1 (session 2027)</h2>
+    <p class="muted" style="font-size:12.5px">Mes réalisations et les compétences du référentiel qu'elles mobilisent. Clique sur une réalisation pour ouvrir sa documentation.</p>
+    ${E4_HTML()}
+    <a class="btn ghost" href="${doc(E4_XLSX)}" download>⬇️ Télécharger le tableau de synthèse (.xlsx)</a>
     <h2>🌐 Bloc 2 — Administration des systèmes et des réseaux (SISR)</h2>
     <table><tr><th>Compétence</th><th>Réalisations</th></tr>
       <tr><td>Concevoir une solution d'infrastructure réseau</td><td><span class="tick">✔</span>Lab BTS · pfSense (LAN/WAN/DMZ)</td></tr>
-      <tr><td>Installer, tester et déployer une solution d'infrastructure réseau</td><td><span class="tick">✔</span>pfSense · AD/GPO (lab) · Nginx/Samba</td></tr>
+      <tr><td>Installer, tester et déployer une solution d'infrastructure réseau</td><td><span class="tick">✔</span>pfSense · AD/GPO (lab) · Nginx/Samba · Serveur IA sous Docker</td></tr>
       <tr><td>Exploiter, dépanner et superviser une solution d'infrastructure réseau</td><td><span class="tick">✔</span>Zabbix/NetAlertX · Script d'aide .bat</td></tr>
     </table>
     <h2>🔐 Bloc 3 — Cybersécurité des services informatiques</h2>
@@ -459,7 +467,7 @@ const APPS = {
   parcours:{t:"Parcours — journal d'activité", lbl:"Parcours", ico:"timeline", w:640, h:520, html:()=>`
     <h1>🧭 Parcours</h1><p class="muted">Lecture des logs d'activité…</p><br>
     <div class="timeline">
-      <div class="tl"><div class="d">2025 - Présent</div><h3>BTS SIO SISR (Alternance)</h3><div class="pl">Viessmann - Faulquemont (57)</div><p>Technicien support et infrastructure. Gestion de parc, support utilisateurs, tickets GLPI et projets d'amélioration réseau.</p><a class="btn ghost" onclick="openApp('viessmann')">🏭 Présentation de l'entreprise</a></div>
+      <div class="tl"><div class="d">2025 - Présent</div><h3>BTS SIO SISR (Alternance)</h3><div class="pl">Viessmann - Faulquemont (57)</div><p>Technicien support et infrastructure. Support utilisateurs, tickets GLPI, gestion de parc et terminaux industriels, déploiement de postes, administration du GLPI du site.</p><a class="btn ghost" onclick="openApp('viessmann')">🏭 Présentation de l'entreprise</a></div>
       <div class="tl"><div class="d">2021 - 2024</div><h3>Technicien d'Exploitation</h3><div class="pl">Idex Energie</div><p>Maintenance préventive et curative, gestion d'un secteur en autonomie, relation client.</p></div>
       <div class="tl"><div class="d">2018 - 2020</div><h3>BAC Pro MEI</h3><div class="pl">Lycée Inter-Entreprises</div><p>Maintenance des Équipements Industriels. Bases solides en électricité et mécanique.</p></div>
       <div class="tl"><div class="d">Avant 2018</div><h3>CAP Électricien</h3></div>
@@ -471,10 +479,10 @@ const APPS = {
     <p style="margin-top:10px">Implanté en Moselle depuis <b>1971</b>, le site de <b>Faulquemont</b> regroupe l'usine de production (<em>Viessmann Faulquemont SAS</em>) et le siège social commercial (<em>Viessmann France SAS</em>). Intégré à <b>Carrier Global Corporation</b> (division <em>Viessmann Climate Solutions</em>), ce site est un pilier industriel majeur de la transition énergétique en Europe.</p>
     <div class="grid2" style="margin-top:18px">
       <div class="card"><h3>🏗️ Pôle industriel & R&D</h3><p class="muted" style="font-size:12px">Centre de compétence mondial</p><ul style="list-style:none;margin-left:0"><li>👥 <b>Effectif :</b> ~860 collaborateurs sur site</li><li>🏢 <b>Surface :</b> 85 000 m² couverts (dont 19 000 m² de centre logistique)</li><li>☀️ <b>Production :</b> ballons d'eau chaude sanitaire (ECS), capteurs solaires thermiques (1er fabricant français), pompes à chaleur et stockage d'énergie (Vitocharge VX3)</li></ul></div>
-      <div class="card hl"><span class="badge">ENVIRONNEMENT IT</span><h3>🌐 Infrastructure & SISR</h3><p class="muted" style="font-size:12px">Maintien en condition opérationnelle</p><p style="font-size:13px">Un site de production fonctionnant à flux tendu exige une <b>haute disponibilité</b> permanente du réseau et des systèmes :</p><ul style="list-style:none;margin-left:0;font-size:13px"><li>🎧 Support IT (Helpdesk GLPI) bureautique & usine</li><li>🖨️ Gestion du parc et terminaux industriels (imprimantes thermiques TSC / BarTender, scanners)</li><li>🔌 Brassage et segmentation VLAN</li></ul></div>
+      <div class="card hl"><span class="badge">ENVIRONNEMENT IT</span><h3>🌐 Infrastructure & SISR</h3><p class="muted" style="font-size:12px">Maintien en condition opérationnelle</p><p style="font-size:13px">Un site de production fonctionnant à flux tendu exige une <b>haute disponibilité</b> permanente du réseau et des systèmes :</p><ul style="list-style:none;margin-left:0;font-size:13px"><li>🎧 Support IT (Helpdesk GLPI) bureautique & usine</li><li>🖨️ Gestion du parc et terminaux industriels (imprimantes thermiques TSC / BarTender, scanners)</li><li>🛠️ Administration du serveur GLPI du site</li></ul></div>
     </div>
     <h2>🛠️ Mes missions au quotidien</h2>
-    <p>Au sein du service informatique de Faulquemont, j'assure le support technique de proximité auprès des équipes administratives, logistiques et des lignes de production. Mon rôle consiste à garantir la continuité de service du parc informatique, déployer et sécuriser les postes de travail, automatiser les tâches récurrentes et participer aux projets d'évolution de l'infrastructure réseau.</p>`},
+    <p>Au sein du service informatique de Faulquemont, j'assure le support technique de proximité auprès des équipes administratives, logistiques et des lignes de production, et je traite les tickets GLPI. Je gère le parc et les terminaux industriels (imprimantes, scanners), je prépare et déploie les postes de travail, et depuis ma 2e année j'administre le serveur <b>GLPI 11</b> du site : mises à jour, formulaires pour les utilisateurs et notifications.</p>`},
 
   bts:{t:"Spécifications BTS SIO", lbl:"BTS SIO", ico:"grad", w:720, h:540, html:()=>`
     <h1>🎓 Spécifications BTS SIO</h1>
@@ -546,6 +554,39 @@ const DESKTOP = ["about","projets","docs","competences","parcours","viessmann","
 const TASKBAR = ["projets","docs","terminal","chat","veille"];
 const PINNED  = ["about","projets","docs","competences","parcours","viessmann","bts","veille","cv","contact","chat","terminal","mentions","corbeille"];
 
+
+/* ===================== TABLEAU DE SYNTHÈSE E4 ===================== */
+const E4_XLSX="Tableau_de_synthese_E4_HOFFMANN_Alann.xlsx";
+const E4_COMP=[["C1","Gérer le patrimoine informatique"],["C2","Répondre aux incidents et aux demandes d'assistance et d'évolution"],["C3","Développer la présence en ligne de l'organisation"],["C4","Travailler en mode projet"],["C5","Mettre à disposition des utilisateurs un service informatique"],["C6","Organiser son développement professionnel"]];
+const E4=[
+  {sec:"🎓 Réalisations en cours de formation", rows:[
+    ["Pare-feu pfSense (LAN/WAN/DMZ, NAT, DHCP, VPN)","01/09/2025 → 17/08/2027","45","pfsense"],
+    ["Windows Server : AD DS SISR10.lan, DNS, GPO, clients joints au domaine","01/09/2025 → 17/08/2027","15","ad"],
+    ["Serveur Linux : Nginx (Virtual Hosts) et Samba sécurisé","01/09/2025 → 17/08/2027","15","web"],
+    ["GLPI dans le lab : inventaire et helpdesk","01/09/2025 → 17/08/2027","125","glpi"],
+    ["Script d'aide Windows (.bat)","01/09/2025 → 17/08/2027","25","script"],
+    ["Analyse de la cyberattaque WannaCry","01/09/2025 → 17/08/2027","16","wannacry"],
+    ["Supervision Zabbix + NetAlertX (en cours)","01/09/2025 → 17/08/2027","14","supervision"],
+    ["Portfolio web + assistant IA (Vercel / Gemini)","01/09/2025 → 17/08/2027","346","portfolio"],
+    ["Veille techno : Micode, Kang et ses PC, Estherium","01/09/2025 → 17/08/2027","6","@veille"],
+    ["Serveur IA local auto-hébergé (projet terminé)","20/11/2026 → 04/12/2026","456","ia"]]},
+  {sec:"🏭 Viessmann — 1re année", rows:[
+    ["Support de proximité et tickets GLPI (bureaux, logistique, production)","01/09/2025 → 31/08/2026","12",""],
+    ["Parc et terminaux industriels (imprimantes TSC / BarTender, Lexmark, scanners)","01/09/2025 → 31/08/2026","12",""],
+    ["Préparation et déploiement de postes de travail","01/09/2025 → 31/08/2026","15",""]]},
+  {sec:"🏭 Viessmann — 2e année", rows:[
+    ["Administration et mise à jour du GLPI 11 du site (XAMPP, PHP 8.3)","01/09/2026 → 17/08/2027","125",""],
+    ["Formulaires GLPI pour les utilisateurs (après migration Formcreator)","01/09/2026 → 17/08/2027","25",""],
+    ["Rétablissement des notifications mail GLPI (en cours)","01/09/2026 → 17/08/2027","245",""]]}
+];
+function E4_HTML(){
+  const head=`<tr><th>Réalisation</th><th>Période</th>${E4_COMP.map(([k,l])=>`<th class="e4c" title="${l}">${k}</th>`).join("")}</tr>`;
+  const body=E4.map(b=>`<tr class="e4sec"><td colspan="8">${b.sec}</td></tr>`+b.rows.map(([t,p,c,l])=>{
+    const act=l==="@veille"?`openApp('veille')`:l?`openDoc('${l}')`:"";
+    return `<tr><td>${act?`<a onclick="${act}" style="cursor:pointer">${t}</a>`:t}</td><td class="e4p">${p}</td>${E4_COMP.map((_,i)=>`<td class="e4c">${c.includes(String(i+1))?'<span class="tick">✔</span>':""}</td>`).join("")}</tr>`;}).join("")).join("");
+  const leg=E4_COMP.map(([k,l])=>`<b>${k}</b> ${l}`).join(" · ");
+  return `<div class="e4wrap"><table class="e4">${head}${body}</table></div><p class="e4leg">${leg}</p>`;
+}
 
 /* ===================== EXPLORATEUR ===================== */
 function explorerHTML(f){return `<div class="explorer">
