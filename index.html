@@ -153,23 +153,13 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .sugg button:hover{border-color:var(--accent)}
 
 /* Veille */
-.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;margin:8px 0 12px}
-.pipe span.s{border:1px solid rgba(0,180,216,.35);padding:3px 9px;border-radius:4px;background:rgba(0,180,216,.06)}
-.pipe span.a{color:var(--orange)}
-.vnote{font-size:12.5px;color:var(--muted);border-left:3px solid var(--orange);padding:8px 12px;margin-bottom:16px;background:rgba(247,127,0,.05);border-radius:0 5px 5px 0}
-.vday{background:var(--glass-light);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:12px}
-.vday-d{color:var(--accent);font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--border)}
-.ventry{padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
-.ventry:last-child{border-bottom:0}
-.vsrc{color:var(--orange);font-size:11.5px;font-family:"Fira Code",monospace}
-.vtitle{display:block;color:var(--text);font-weight:600;text-decoration:none;margin:2px 0}
-a.vtitle:hover{color:var(--accent)}
-.vres{color:var(--muted);font-size:13px}
-.vsources{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:6px}
+.vsources{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-bottom:6px}
 .vsources a{display:block;padding:10px 12px;border-radius:6px;border:1px solid var(--border);background:var(--glass-light);text-decoration:none;color:var(--text);font-size:13px;font-weight:600}
 .vsources a small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
 .vsources a:hover{border-color:var(--accent)}
-
+.vplat{display:table;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:4px;margin-bottom:6px;letter-spacing:.3px}
+.vplat.yt{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+.vplat.tk{background:rgba(236,72,153,.12);color:#f9a8d4;border:1px solid rgba(236,72,153,.4)}
 /* Barre des tâches */
 #taskbar{position:fixed;left:0;right:0;bottom:0;height:52px;background:var(--glass);backdrop-filter:blur(30px) saturate(1.6);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;z-index:5000}
 #tb-apps{display:flex;gap:4px;align-items:center}
@@ -324,7 +314,6 @@ const ME = {
 };
 const ROLES = ["Technicien Système et Réseaux...","Administrateur Infrastructure...","Gestionnaire de Parc IT...","Déploiement Serveurs & Sécurité..."];
 const CHAT_API_URL = "https://portfolio-chat-api-ub2n.vercel.app/api/chat";
-const VEILLE_DOSSIER = "veille", VEILLE_JOURS_RECHERCHE = 14, VEILLE_JOURS_VISIBLES = 5;
 const doc = f => "documents/" + encodeURI(f);
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
 
@@ -374,11 +363,6 @@ function NET_SVG(){return `<svg class="net-svg" viewBox="0 0 640 260" font-famil
 /* ===================== DOSSIERS (Projets / Documentation) ===================== */
 const FOLDERS = {
   projets:{nom:"Projets", items:[
-    {id:"ia", nom:"Serveur_IA_Local", ico:"ai", type:"Projet perso", tags:["Docker","Ollama","Open WebUI","n8n","Tailscale"], pdf:"Serveur_IA_Local_Hoffmann.pdf", btn:"Lire la documentation",
-     html:`<h1>🤖 Serveur IA Local & Automatisation</h1><p class="muted">Projet personnel · en production chez moi</p>
-     <h2>🎯 Objectif</h2><p>Déploiement d'un serveur d'IA auto-hébergé, sans dépendre du cloud, pour automatiser mes tâches. Première brique en place : ma veille technologique, publiée automatiquement sur ce portfolio.</p>
-     <h2>⚙️ Architecture</h2><ul><li><b>Ollama</b>, <b>Open WebUI</b> et <b>n8n</b> conteneurisés sous <b>Docker</b></li><li>Modèle <b>qwen3:14b</b> accéléré par GPU</li><li>Accès distant sécurisé par <b>Tailscale</b></li><li>Workflow n8n : flux RSS → résumé par l'IA → JSON publié sur GitHub Pages + notification Telegram</li><li>Redémarrage automatique de tous les services après coupure</li></ul>
-     <h2>🔁 Résultat visible</h2><p>La fenêtre <a onclick="openApp('veille')" style="cursor:pointer">Veille techno</a> de ce bureau lit directement les fichiers générés chaque jour par ce serveur.</p>`},
     {id:"lab", nom:"Lab_Infra_BTS", ico:"server", type:"Épreuve BTS", tags:["pfSense","Windows Server","AD DS","Linux","VMware"],
      html:`<h1>🏗️ Lab d'infrastructure (préparation épreuve)</h1><p class="muted">Machines virtuelles : pfSense, Linux, Windows Server, clients Windows</p>
      ${NET_SVG()}
@@ -391,11 +375,11 @@ const FOLDERS = {
     {id:"supervision", nom:"Supervision_Zabbix", ico:"chart", type:"En cours", tags:["Zabbix","NetAlertX","Debian","VMware"],
      html:`<h1>📈 Supervision réseau : Zabbix & NetAlertX</h1><p class="muted">Projet perso · en cours</p>
      <h2>🎯 Objectif</h2><p>Superviser mon réseau domestique : voir en temps réel les appareils connectés, être alerté à l'apparition d'un équipement inconnu ou à la chute d'un service.</p>
-     <h2>⚙️ Mise en œuvre</h2><ul><li>VM <b>Debian</b> sous <b>VMware</b> dédiée</li><li><b>Zabbix</b> : hôtes, items, triggers, tableaux de bord</li><li><b>NetAlertX</b> : scan réseau et détection des nouveaux appareils</li><li>Étape suivante : superviser aussi le serveur IA</li></ul>
+     <h2>⚙️ Mise en œuvre</h2><ul><li>VM <b>Debian</b> sous <b>VMware</b> dédiée</li><li><b>Zabbix</b> : hôtes, items, triggers, tableaux de bord</li><li><b>NetAlertX</b> : scan réseau et détection des nouveaux appareils</li></ul>
      <span class="btn off">Documentation en cours de rédaction</span>`},
     {id:"portfolio", nom:"Portfolio_Web", ico:"web", type:"Web", tags:["HTML/CSS/JS","GitHub Pages","Vercel","API Gemini"],
      html:`<h1>🌐 Ce portfolio</h1><p class="muted">Tu es dedans 😄</p>
-     <h2>⚙️ Technique</h2><ul><li>Page unique HTML/CSS/JS, hébergée sur <b>GitHub Pages</b></li><li>Interface façon bureau : fenêtres déplaçables, barre des tâches, menu Démarrer, terminal</li><li><b>Assistant IA</b> via une fonction serverless <b>Vercel</b> + API <b>Gemini</b> (réponses filtrées par DOMPurify)</li><li><b>Veille</b> alimentée chaque jour par mon serveur IA local</li><li><b>Lecteur PDF intégré</b> (pdf.js) : lecture et impression des documentations sans quitter le bureau</li></ul>
+     <h2>⚙️ Technique</h2><ul><li>Page unique HTML/CSS/JS, hébergée sur <b>GitHub Pages</b></li><li>Interface façon bureau : fenêtres déplaçables, barre des tâches, menu Démarrer, terminal</li><li><b>Assistant IA</b> via une fonction serverless <b>Vercel</b> + API <b>Gemini</b> (réponses filtrées par DOMPurify)</li><li><b>Veille techno</b> : mes créateurs de contenu suivis (YouTube, TikTok)</li><li><b>Lecteur PDF intégré</b> (pdf.js) : lecture et impression des documentations sans quitter le bureau</li></ul>
      <a class="btn" href="${ME.github}" target="_blank" rel="noopener noreferrer">🐙 Voir sur GitHub</a>`}
   ]},
   docs:{nom:"Documentation", items:[
@@ -455,21 +439,21 @@ const APPS = {
     <table><tr><th>Compétence</th><th>Réalisations</th></tr>
       <tr><td>Gérer le patrimoine informatique</td><td><span class="tick">✔</span>GLPI · Gestion de parc Viessmann</td></tr>
       <tr><td>Répondre aux incidents et aux demandes d'assistance</td><td><span class="tick">✔</span>Helpdesk GLPI (Viessmann)</td></tr>
-      <tr><td>Développer la présence en ligne de l'organisation</td><td><span class="tick">✔</span>Portfolio · Veille publiée auto</td></tr>
-      <tr><td>Travailler en mode projet</td><td><span class="tick">✔</span>Serveur IA local · Lab BTS</td></tr>
+      <tr><td>Développer la présence en ligne de l'organisation</td><td><span class="tick">✔</span>Portfolio web (GitHub Pages)</td></tr>
+      <tr><td>Travailler en mode projet</td><td><span class="tick">✔</span>Lab BTS · Supervision Zabbix</td></tr>
       <tr><td>Mettre à disposition des utilisateurs un service informatique</td><td><span class="tick">✔</span>Nginx & Samba · AD/DNS/DHCP (lab)</td></tr>
-      <tr><td>Organiser son développement professionnel</td><td><span class="tick">✔</span>Veille techno automatisée · Portfolio</td></tr>
+      <tr><td>Organiser son développement professionnel</td><td><span class="tick">✔</span>Veille techno (YouTube / TikTok) · Portfolio</td></tr>
     </table>
     <h2>🌐 Bloc 2 — Administration des systèmes et des réseaux (SISR)</h2>
     <table><tr><th>Compétence</th><th>Réalisations</th></tr>
       <tr><td>Concevoir une solution d'infrastructure réseau</td><td><span class="tick">✔</span>Lab BTS · pfSense (LAN/WAN/DMZ)</td></tr>
-      <tr><td>Installer, tester et déployer une solution d'infrastructure réseau</td><td><span class="tick">✔</span>pfSense · AD/GPO (lab) · Nginx/Samba · Docker</td></tr>
+      <tr><td>Installer, tester et déployer une solution d'infrastructure réseau</td><td><span class="tick">✔</span>pfSense · AD/GPO (lab) · Nginx/Samba</td></tr>
       <tr><td>Exploiter, dépanner et superviser une solution d'infrastructure réseau</td><td><span class="tick">✔</span>Zabbix/NetAlertX · Script d'aide .bat</td></tr>
     </table>
     <h2>🔐 Bloc 3 — Cybersécurité des services informatiques</h2>
     <table><tr><th>Compétence</th><th>Réalisations</th></tr>
       <tr><td>Protéger les données / sécuriser les équipements et les usages</td><td><span class="tick">✔</span>Analyse WannaCry · pfSense · Procédures sécurité Linux</td></tr>
-      <tr><td>Garantir la disponibilité, l'intégrité et la confidentialité</td><td><span class="tick">✔</span>Samba sécurisé · Tailscale · GPO (lab)</td></tr>
+      <tr><td>Garantir la disponibilité, l'intégrité et la confidentialité</td><td><span class="tick">✔</span>Samba sécurisé · GPO (lab)</td></tr>
     </table>`},
 
   parcours:{t:"Parcours — journal d'activité", lbl:"Parcours", ico:"timeline", w:640, h:520, html:()=>`
@@ -505,18 +489,13 @@ const APPS = {
 
   veille:{t:"Veille technologique", lbl:"Veille techno", ico:"news", w:760, h:600, html:()=>`
     <h1>📰 Veille technologique</h1>
-    <div class="pipe"><span class="s">Flux RSS</span><span class="a">→</span><span class="s">n8n</span><span class="a">→</span><span class="s">IA locale (Ollama)</span><span class="a">→</span><span class="s">GitHub Pages</span></div>
-    <h2>📡 Mes sources</h2>
+    <p class="muted">Ma veille au quotidien passe par des créateurs de contenu tech que je suis sur YouTube et TikTok.</p>
+    <h2>📺 Les créateurs que je suis</h2>
     <div class="vsources">
-      <a href="https://www.it-connect.fr/" target="_blank" rel="noopener noreferrer">IT-Connect<small>Tutoriels SysAdmin</small></a>
-      <a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener noreferrer">CERT-FR<small>Alertes cybersécurité</small></a>
-      <a href="https://korben.info/" target="_blank" rel="noopener noreferrer">Korben<small>Actualités tech</small></a>
-      <a href="https://thehackernews.com/" target="_blank" rel="noopener noreferrer">The Hacker News<small>Actualités internationales</small></a>
-      <a href="https://next.ink/" target="_blank" rel="noopener noreferrer">Next<small>Actualités numériques</small></a>
-    </div>
-    <h2>🗞️ Dernières publications suivies</h2>
-    <p class="vnote" id="vnote">Chargement de la veille…</p>
-    <div class="vlist"></div>`, onOpen:initVeille},
+      <a href="https://www.youtube.com/@Micode" target="_blank" rel="noopener noreferrer"><span class="vplat yt">▶ YouTube</span>Micode<small>Cybersécurité, enquêtes & vulgarisation tech</small></a>
+      <a href="https://www.youtube.com/@KangetsesPC" target="_blank" rel="noopener noreferrer"><span class="vplat yt">▶ YouTube</span>Kang et ses PC<small>Hardware, montage PC & actu matériel</small></a>
+      <a href="https://www.tiktok.com/@estherium__" target="_blank" rel="noopener noreferrer"><span class="vplat tk">♪ TikTok</span>Estherium<small>IA & tech expliquées simplement</small></a>
+    </div>`},
 
   cv:{t:"CV_Alann_HOFFMANN.pdf", lbl:"CV.pdf", ico:"cv", open:()=>openPdf(ME.cv,"CV_Alann_HOFFMANN.pdf")},
 
@@ -543,7 +522,7 @@ const APPS = {
 
   chat:{t:"Agent IA Support", lbl:"Assistant IA", ico:"chat", w:440, h:560, html:()=>`
     <div class="chat"><div class="chat-body"><div class="msg bot">Agent de support système opérationnel. Posez vos questions concernant l'architecture, les compétences ou les projets d'Alann.</div></div>
-    <div class="sugg"><button>Quelles sont ses compétences ?</button><button>Parle-moi du serveur IA</button><button>Où est-il en alternance ?</button></div>
+    <div class="sugg"><button>Quelles sont ses compétences ?</button><button>Parle-moi de ses projets</button><button>Où est-il en alternance ?</button></div>
     <div class="chat-in"><input placeholder="Entrez votre requête…" maxlength="500" autocomplete="off" aria-label="Message pour le chatbot"><button aria-label="Envoyer"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M3 20.5 21 12 3 3.5v6.5l12 2-12 2z"/></svg></button></div></div>`, onOpen:initChat},
 
   terminal:{t:"admin@infrastructure:~ (bash)", lbl:"Terminal", ico:"term", w:700, h:440, html:()=>`<div class="term" onclick="this.querySelector('input').focus()"><div class="out"></div><div class="term-in"><span class="p">admin@infra:~$</span><input autocomplete="off" spellcheck="false" aria-label="Saisie du terminal"></div></div>`, onOpen:initTerm},
@@ -558,7 +537,7 @@ const APPS = {
 
   corbeille:{t:"Corbeille", lbl:"Corbeille", ico:"bin", w:540, h:360, html:()=>`
     <div class="files">
-      <div class="file" onclick="toast('🗑️ Architecture_VLANs.old','Remplacé par le projet Serveur IA local. Parfois il faut savoir lâcher un projet 😅')">${I.file}Architecture_VLANs.old<small>Supprimé</small></div>
+      <div class="file" onclick="toast('🗑️ Architecture_VLANs.old','Remplacé par le lab BTS. Parfois il faut savoir lâcher un projet 😅')">${I.file}Architecture_VLANs.old<small>Supprimé</small></div>
       <div class="file" onclick="toast('🗑️ cv_final_v2.pdf','Remplacé par cv_final_v3_VRAIMENT_FINAL.pdf')">${I.file}cv_final_v2.pdf<small>Supprimé</small></div>
       <div class="file" onclick="toast('🔒 id_rsa','Permission denied. Bien essayé 😏')">${I.file}id_rsa<small>Supprimé</small></div>
     </div>`}
@@ -749,13 +728,13 @@ function initTerm(w){
   const out=w.querySelector(".out"),inp=w.querySelector("input"),box=w.querySelector(".term"),hist=[];let hi=0;
   const print=(t)=>{const d=document.createElement("div");d.className="l";d.innerHTML=t;out.appendChild(d);box.scrollTop=box.scrollHeight;};
   const nav={accueil:"about",home:"about",profil:"about",apropos:"about",competences:"competences",skills:"competences",projets:"projets",documentation:"docs",docs:"docs",man:"docs",parcours:"parcours",veille:"veille",contact:"contact",cv:"cv",viessmann:"viessmann",entreprise:"viessmann",bts:"bts",chat:"chat",ia:"chat",mentions:"mentions"};
-  const navMsg={about:"Récupération des données utilisateur...",competences:"Analyse des modules chargés...",projets:"Montage des volumes de projets...",docs:"Ouverture de la bibliothèque de documentation...",parcours:"Lecture des logs d'activité...",veille:"Synchronisation des flux RSS...",contact:"Initialisation du port SMTP...",cv:"Téléchargement de l'archive CV en cours...",viessmann:"Chargement des informations sur Viessmann Faulquemont...",bts:"Lecture du référentiel BTS SIO...",chat:"Connexion à l'agent IA...",mentions:"Ouverture des mentions légales..."};
+  const navMsg={about:"Récupération des données utilisateur...",competences:"Analyse des modules chargés...",projets:"Montage des volumes de projets...",docs:"Ouverture de la bibliothèque de documentation...",parcours:"Lecture des logs d'activité...",veille:"Chargement des sources de veille...",contact:"Initialisation du port SMTP...",cv:"Téléchargement de l'archive CV en cours...",viessmann:"Chargement des informations sur Viessmann Faulquemont...",bts:"Lecture du référentiel BTS SIO...",chat:"Connexion à l'agent IA...",mentions:"Ouverture des mentions légales..."};
   const C={
     help:()=>`Commandes système : <span class="y">whoami, ls, status, ping [hôte], ipconfig, neofetch, date, clear, exit</span>\nNavigation : <span class="y">profil, competences, projets, docs, parcours, veille, contact, cv, viessmann, bts, chat, mentions</span>`,
     whoami:()=>`${ME.nom}\n${ME.titre}\n${ME.entreprise}`,
     ls:()=>`<span class="c">drwxr-xr-x</span>  projets/\n<span class="c">drwxr-xr-x</span>  documentation/\n<span class="c">drwxr-xr-x</span>  veille/\n-rw-r--r--  CV_Alann_HOFFMANN.pdf\n-rw-------  id_rsa <span class="err">(Permission Denied)</span>`,
     dir:()=>C.ls(),
-    status:()=>`System: <span class="ok">ONLINE</span>\nNetwork Nodes: ACTIVE\nSecurity Policies: ENFORCED\nVeille IA: <span class="ok">publiée chaque jour</span>`,
+    status:()=>`System: <span class="ok">ONLINE</span>\nNetwork Nodes: ACTIVE\nSecurity Policies: ENFORCED`,
     ipconfig:()=>`Carte Ethernet SRV-SISR-01 :\n   Adresse IPv4. . . . . . : 192.168.10.42\n   Masque. . . . . . . . . : 255.255.255.0\n   Passerelle. . . . . . . : 192.168.10.254 (pfSense)\n   DNS . . . . . . . . . . : 192.168.10.1 (SRV-AD01)`,
     neofetch:()=>`<span class="c">   ▄▄▄▄▄▄▄  </span> <b>admin@SRV-SISR-01</b>\n<span class="c">  █  _&gt;   █ </span> OS : PortfolioOS (BTS SIO Edition)\n<span class="c">  █       █ </span> Formation : BTS SIO SISR (alternance)\n<span class="c">   ▀▀▀▀▀▀▀  </span> Entreprise : Viessmann Faulquemont\n             Shell : bash / PowerShell\n             Uptime : depuis le 1er dépannage terrain`,
     date:()=>new Date().toLocaleString("fr-FR"),
@@ -803,33 +782,6 @@ function initChat(w){
   btn.addEventListener("click",()=>send());
   sugg.querySelectorAll("button").forEach(b=>b.onclick=()=>send(b.textContent));
   setTimeout(()=>inp.focus(),100);
-}
-
-/* ===================== VEILLE (lit veille/AAAA-MM-JJ.json) ===================== */
-function initVeille(w){
-  const note=w.querySelector("#vnote"),liste=w.querySelector(".vlist");
-  const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!==undefined)e.textContent=txt;return e;};
-  const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const texte=(v,m)=>String(v==null?"":v).slice(0,m);
-  const lienSur=u=>{try{const x=new URL(u);return(x.protocol==="https:"||x.protocol==="http:")?x.href:null;}catch(e){return null;}};
-  const dateLongue=iso=>{const p=iso.split("-");return new Date(+p[0],+p[1]-1,+p[2],12).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});};
-  const charger=j=>fetch(VEILLE_DOSSIER+"/"+j+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null)
-    .then(d=>d&&typeof d.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&Array.isArray(d.articles)?d:null);
-  const carte=j=>{const c=el("article","vday");c.appendChild(el("div","vday-d",dateLongue(j.date)));
-    j.articles.slice(0,30).forEach(a=>{const l=el("div","ventry");l.appendChild(el("span","vsrc","["+texte(a.source,60)+"]"));
-      const titre=texte(a.titre,200)||texte(a.resume,80),href=lienSur(a.lien);let t;
-      if(href){t=el("a","vtitle",titre);t.href=href;t.target="_blank";t.rel="noopener noreferrer";}else t=el("span","vtitle",titre);
-      l.appendChild(t);l.appendChild(el("span","vres",texte(a.resume,400)));c.appendChild(l);});return c;};
-  const now=new Date(),jours=[];
-  for(let i=-1;i<VEILLE_JOURS_RECHERCHE-1;i++)jours.push(ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i,12)));
-  Promise.all(jours.map(charger)).then(res=>{
-    const ok=res.filter(Boolean).sort((a,b)=>a.date<b.date?1:-1);
-    if(!ok.length){note.textContent="Aucune publication disponible pour le moment. Les résumés apparaissent ici chaque jour.";return;}
-    const m=texte(ok[0].modele,40);
-    note.textContent="Résumés générés automatiquement par une IA exécutée en local"+(m?" ("+m+")":"")+" à partir de flux RSS. Ils peuvent comporter des erreurs : consulter les sources. Dernière mise à jour : "+dateLongue(ok[0].date)+".";
-    ok.forEach((j,i)=>{const c=carte(j);if(i>=VEILLE_JOURS_VISIBLES)c.hidden=true;liste.appendChild(c);});
-    if(ok.length>VEILLE_JOURS_VISIBLES){const b=el("button","btn ghost","Afficher les jours précédents");b.onclick=()=>{liste.querySelectorAll(".vday[hidden]").forEach(c=>c.hidden=false);b.remove();};liste.after(b);}
-  });
 }
 
 /* ===================== LECTEUR PDF (pdf.js) ===================== */
